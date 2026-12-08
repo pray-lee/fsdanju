@@ -1,4 +1,4 @@
-<view class="form-wrapper" bindtap="onClick">
+<view class="form-wrapper">
     <scroll-view scroll-y class="form-scroll-wrapper">
 
 
@@ -24,15 +24,11 @@
                 </view>
             </view>
             <view class="form-line" tt:if="{{baoxiaoDetail.subjectAuxptyList.length}}"/>
-            <view class="form-row" tt:if="{{!baoxiaoDetail.subjectExtraId}}">
+            <view class="form-row">
                 <view class="form-row-label"><text class="require">*</text>申请报销金额</view>
-                <input class="input" type="digit" placeholder="申请报销金额" placeholder-class="placeholder" value="{{baoxiaoDetail.applicationAmount}}" bindblur="onBaoxiaoBlur" data-name="applicationAmount"/>
-            </view>
-            <view class="form-row" tt:else bindtap="openExtraInfo" data-extraId="{{baoxiaoDetail.subjectExtraId}}">
-                <view class="form-row-label"><text class="require">*</text>申请报销金额</view>
-                <view class="mock-input" tt:if="{{baoxiaoDetail.applicationAmount}}">{{baoxiaoDetail.applicationAmount}}</view>
-                <view class="mock-input nodata" tt:else>请输入报销金额</view>
-                <image class="extra-icon" mode="scaleToFill" src="../../images/extra-icon.png"/>
+                <view class="form-row-content">
+                    <input class="input" type="text" placeholder="申请报销金额" placeholder-class="placeholder" value="{{baoxiaoDetail.applicationAmount}}" bindblur="onBaoxiaoBlur" data-name="applicationAmount"/>
+                </view>
             </view>
             <view class="form-line"/>
             <view class="form-row invoice-wrapper" tt:if="{{baoxiaoDetail.taxpayerType == 2}}">
@@ -51,7 +47,9 @@
             <view class="form-line" tt:if="{{baoxiaoDetail.invoiceType == 2}}"/>
             <view class="form-row">
                 <view class="form-row-label">备注</view>
-                <input class="input" placeholder="备注" placeholder-class="placeholder" bindblur="onBaoxiaoBlur" data-name="remark" value="{{baoxiaoDetail.remark}}"/>
+                <view class="form-row-content">
+                    <input class="input" placeholder="备注" placeholder-class="placeholder" bindblur="onBaoxiaoBlur" data-name="remark" value="{{baoxiaoDetail.remark}}"/>
+                </view>
             </view>
         </view>
         <view class="notice-content" hidden="{{noticeHidden}}">

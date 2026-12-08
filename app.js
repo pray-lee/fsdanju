@@ -18,7 +18,7 @@ App({
   },
 
   globalData: {
-    // url: 'https://www.caika.net/jeecg/',
+    // url: 'https://www.caika.net/caika/',
     // appId: 'cli_a28eda58bd78d00c',
     // tenantCode: 'db_ck_saas_v1_test',
     // tenantCode: 'db_ck_goski_test',

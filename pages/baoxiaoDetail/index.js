@@ -194,6 +194,26 @@ Page({
     });
   },
 
+  onBaoxiaoFocus(e) {
+    console.log('输入框获得焦点了！', e);
+    tt.showToast({
+      title: '输入框已获得焦点',
+      icon: 'none'
+    });
+  },
+
+  onBaoxiaoInput(e) {
+    console.log('onBaoxiaoInput triggered:', e);
+    const value = e.detail.value;
+    const name = e.currentTarget.dataset.name;
+    const tempData = clone(this.data.baoxiaoDetail);
+
+    tempData[name] = value;
+    this.setData({
+      baoxiaoDetail: tempData
+    });
+  },
+
   onBaoxiaoBlur(e) {
     var tempData = clone(this.data.baoxiaoDetail);
     var name = e.currentTarget.dataset.name;
@@ -487,10 +507,6 @@ Page({
     if (app.globalData.loadingCount <= 0) {
       tt.hideLoading();
     }
-  },
-
-  onClick() {
-    console.log('onClick')
   },
 
   submitBaoxiaoDetail() {
